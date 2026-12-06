@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" id="metaThemeColor" />
+
+  <!-- iOS Safari PWA ("Ana Ekrana Ekle") Tam Ekran Ayarları -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="İngilizce" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <title>Akıllı İngilizce — Kelime, Kalıp & Cümle</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Üst Bilgi & Akıllı İlerleme Alanı -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">EN<span></span></div>
+        <div class="brand-info">
+          <div class="brand-title-row">
+            <h1>Akıllı İngilizce</h1>
+            <span class="offline-pill" id="offlineBadge" hidden>Çevrimdışı</span>
+          </div>
+          <p class="smart-status" id="smartStatusText">Yükleniyor...</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btnOpenStats" type="button" aria-label="İlerleme Durumu" title="İlerleme ve Tekrar Listesi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        </button>
+        <button class="icon-btn" id="btnOpenTimer" type="button" aria-label="Otomatik Değişim Süresi" title="Otomatik Değişim Süresi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </button>
+        <button class="icon-btn" id="btnOpenWidget" type="button" aria-label="iPhone Widget Kurulumu" title="iPhone Widget Kurulumu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button class="icon-btn" id="btnToggleTheme" type="button" aria-label="Tema Değiştir" title="Koyu / Açık Tema">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIcon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Akıllı Ustalık Çubuğu -->
+    <div class="mastery-bar-wrap" aria-label="Öğrenme ilerlemesi">
+      <div class="mastery-bar-fill" id="masteryBarFill" style="width: 4%"></div>
+    </div>
+
+    <!-- Tek Satırlık Sade Çalışma Özeti Çubuğu (Kalabalık yapmaz, dokununca düzenli menü açar) -->
+    <button class="active-filter-bar" id="btnOpenFilters" type="button" aria-label="Seviye, konu ve tür seç">
+      <span class="filter-bar-summary" id="activeFilterSummary">🎯 Temel • Tüm Konular • Tüm Türler</span>
+      <span class="filter-bar-action">Filtrele ▾</span>
+    </button>
+
+    <!-- Ana Öğrenme Kartı -->
+    <main class="card-stage">
+      <article class="learning-card" id="learningCard">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="badge badge-type" id="cardTypeBadge">KELİME</span>
+            <span class="badge badge-level" id="cardLevelBadge">Başlangıç • K1</span>
+            <span class="badge badge-cat" id="cardCategoryBadge">Web & Tekno</span>
+          </div>
+          <span class="badge badge-memory" id="cardMemoryBadge">Yeni</span>
+        </div>
+
+        <div class="card-main-en">
+          <h2 class="en-text" id="cardEnText">Loading...</h2>
+          <button class="speak-btn" id="btnSpeakEn" type="button" aria-label="İngilizce telaffuzu dinle" title="Telaffuzu Dinle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>Dinle</span>
+          </button>
+        </div>
+
+        <!-- Gizle/Göster (Tahmin Modu açıksa dokununca açılır, varsayılan olarak doğrudan görünür) -->
+        <div class="card-meaning-wrap" id="meaningWrap">
+          <button class="reveal-overlay" id="btnRevealMeaning" type="button" hidden>
+            <span>Anlamı ve örneği görmek için dokun</span>
+          </button>
+
+          <div class="tr-box">
+            <span class="section-label">TÜRKÇESİ</span>
+            <p class="tr-text" id="cardTrText">...</p>
+          </div>
+
+          <div class="example-box">
+            <div class="example-header">
+              <span class="section-label" id="exampleLabel">ÖRNEK CÜMLE</span>
+              <button class="mini-speak-btn" id="btnSpeakExample" type="button" aria-label="Örnek cümleyi dinle">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            <p class="example-en" id="cardExampleEn">...</p>
+            <p class="example-tr" id="cardExampleTr">...</p>
+          </div>
+        </div>
+
+        <div class="card-footer-info">
+          <button class="rotation-pill" id="btnQuickRotation" type="button">
+            <span class="pulse-dot"></span>
+            <span id="rotationStatusLabel">Her açılışta yenilenir</span>
+          </button>
+          <label class="quiz-toggle">
+            <input type="checkbox" id="chkQuizMode" />
+            <span>Önce gizle</span>
+          </label>
+        </div>
+      </article>
+    </main>
+
+    <!-- Alt Eylem Butonları (Başparmak Erişim Alanı) -->
+    <footer class="bottom-bar">
+      <button class="action-btn btn-again" id="btnShowAgain" type="button">
+        <span class="btn-main-label">🔁 Tekrar göster</span>
+        <span class="btn-sub-label">Daha sık karşıma çıksın</span>
+      </button>
+
+      <button class="action-btn btn-skip" id="btnSkipCard" type="button" aria-label="Geç" title="Kaydetmeden sonrakine geç">
+        ⏭️
+      </button>
+
+      <button class="action-btn btn-knew" id="btnKnewIt" type="button">
+        <span class="btn-main-label">✅ Bildim</span>
+        <span class="btn-sub-label">Öğrendim, zorluğu artır</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- MODAL 0: Düzenli Seviye, Konu ve Tür Seçimi -->
+  <div class="modal-backdrop" id="modalFilters" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle">
+      <div class="modal-header">
+        <h3 id="filterModalTitle">🎯 Çalışma Düzeni</h3>
+        <button class="close-btn" data-close-modal="modalFilters" type="button" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="filter-group-block">
+        <div class="filter-group-head">
+          <span class="filter-group-title">1. Seviye Seçimi</span>
+          <button class="chip chip-skip-basic" id="btnSkipBasic" type="button">⏭️ Temel'i atla</button>
+        </div>
+        <div class="filter-wrap-grid" role="group" aria-label="Seviye seçimi">
+          <button class="chip active" data-filter-group="level" data-value="basic" type="button">Temel</button>
+          <button class="chip" data-filter-group="level" data-value="intermediate" type="button">Orta</button>
+          <button class="chip" data-filter-group="level" data-value="advanced" type="button">İleri</button>
+          <button class="chip" data-filter-group="level" data-value="smart" type="button">🧠 Akıllı Mod</button>
+          <button class="chip" data-filter-group="level" data-value="all" type="button">Tümü</button>
+        </div>
+      </div>
+
+      <div class="filter-group-block">
+        <span class="filter-group-title">2. Konu Seçimi</span>
+        <div class="filter-wrap-grid" role="group" aria-label="Konu seçimi">
+          <button class="chip active" data-filter-group="category" data-value="all" type="button">Tüm Konular</button>
+          <button class="chip" data-filter-group="category" data-value="speaking" type="button">💬 Günlük Konuşma</button>
+          <button class="chip" data-filter-group="category" data-value="daily" type="button">🏠 Günlük Hayat</button>
+          <button class="chip" data-filter-group="category" data-value="tech" type="button">💻 Web & Tekno</button>
+        </div>
+      </div>
+
+      <div class="filter-group-block">
+        <span class="filter-group-title">3. Kart Türü</span>
+        <div class="filter-wrap-grid" role="group" aria-label="Tür seçimi">
+          <button class="chip active" data-filter-group="type" data-value="all" type="button">Tüm Türler</button>
+          <button class="chip" data-filter-group="type" data-value="word" type="button">Kelime</button>
+          <button class="chip" data-filter-group="type" data-value="sentence" type="button">Cümle</button>
+          <button class="chip" data-filter-group="type" data-value="phrase" type="button">Kalıp</button>
+        </div>
+      </div>
+
+      <button class="done-filter-btn" data-close-modal="modalFilters" type="button">Tamam, Çalışmaya Dön</button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Otomatik Değişim & Dakika Ayarı -->
+  <div class="modal-backdrop" id="modalTimer" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
+      <div class="modal-header">
+        <h3 id="timerModalTitle">⏱️ Otomatik Değişim Ayarı</h3>
+        <button class="close-btn" data-close-modal="modalTimer" type="button" aria-label="Kapat">✕</button>
+      </div>
+
+      <p class="modal-desc">
+        Kartların ne sıklıkla kendiliğinden değişeceğini seç. Seçtiğin dakika ayarı iPhone Widget koduna da otomatik yansır.
+      </p>
+
+      <div class="mode-options" id="rotationModeList">
+        <button class="mode-option" data-rot-mode="on_open" type="button">
+          <div>
+            <strong>📱 Ekranı / Uygulamayı Her Açtığımda</strong>
+            <span>Telefonu açıp uygulamaya her baktığında yeni akıllı kart gelir.</span>
+          </div>
+          <span class="check-mark">✓</span>
+        </button>
+
+        <button class="mode-option" data-rot-mode="interval" type="button">
+          <div>
+            <strong>⏲️ Belirli Dakika Aralığıyla Değişsin</strong>
+            <span>Ayarladığın dakikada bir (uygulama açıkken veya tekrar girdiğinde) yenilenir.</span>
+          </div>
+          <span class="check-mark">✓</span>
+        </button>
+
+        <button class="mode-option" data-rot-mode="manual" type="button">
+          <div>
+            <strong>✋ Sadece Ben Butona Basınca</strong>
+            <span>Sen "Bildim" veya "Tekrar göster" diyene kadar aynı kart ekranda kalır.</span>
+          </div>
+          <span class="check-mark">✓</span>
+        </button>
+      </div>
+
+      <div class="minutes-picker" id="minutesPickerBox">
+        <label class="picker-title" for="customMinutesInput">Kaç dakikada bir değişsin?</label>
+        <div class="preset-mins">
+          <button class="min-pill" data-mins="1" type="button">1 dk</button>
+          <button class="min-pill" data-mins="5" type="button">5 dk</button>
+          <button class="min-pill active" data-mins="15" type="button">15 dk</button>
+          <button class="min-pill" data-mins="30" type="button">30 dk</button>
+          <button class="min-pill" data-mins="60" type="button">60 dk</button>
+        </div>
+        <div class="custom-min-row">
+          <span>Özel süre (dakika):</span>
+          <input type="number" id="customMinutesInput" min="1" max="720" value="15" inputmode="numeric" />
+          <button class="small-save-btn" id="btnSaveCustomMin" type="button">Uygula</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: İstatistikler & Tekrar Listesi -->
+  <div class="modal-backdrop" id="modalStats" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+      <div class="modal-header">
+        <h3 id="statsModalTitle">📊 Öğrenme Durumun</h3>
+        <button class="close-btn" data-close-modal="modalStats" type="button" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" id="statLearnedCount">0</span>
+          <span class="stat-lbl">Öğrenilen (Bildim)</span>
+        </div>
+        <div class="stat-card stat-warn">
+          <span class="stat-num" id="statReviewCount">0</span>
+          <span class="stat-lbl">Sık Tekrar Listesi</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statSmartTier">Kademe 1</span>
+          <span class="stat-lbl">Akıllı Zorluk</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statTotalPool">985</span>
+          <span class="stat-lbl">Toplam İçerik</span>
+        </div>
+      </div>
+
+      <div class="review-list-box">
+        <h4>🔁 "Tekrar Göster" Dediğin Kartlar</h4>
+        <p class="modal-sub-hint">Bu kartlar akıllı sistemde 6 kat daha sık karşına çıkar. Bir karta tıklayarak hemen çalışabilirsin.</p>
+        <ul class="review-items-list" id="reviewItemsList"></ul>
+      </div>
+
+      <div class="danger-zone">
+        <button class="reset-btn" id="btnResetProgress" type="button">İlerlemeyi Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Scriptable iPhone Widget Kurulumu & Tek Tuş Kopyalama -->
+  <div class="modal-backdrop" id="modalWidget" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="widgetModalTitle">
+      <div class="modal-header">
+        <h3 id="widgetModalTitle">📱 iPhone Kilit & Ana Ekran Widget'ı</h3>
+        <button class="close-btn" data-close-modal="modalWidget" type="button" aria-label="Kapat">✕</button>
+      </div>
+
+      <p class="modal-desc">
+        Aşağıdaki buton, şu anki uygulama adresini ve seçtiğin dakika ayarını içine gömerek <strong>hazır Scriptable widget kodunu</strong> kopyalar:
+      </p>
+
+      <button class="copy-widget-btn" id="btnCopyWidgetScript" type="button">
+        📋 Hazır Widget Kodunu Kopyala
+      </button>
+      <p class="copy-feedback" id="copyFeedbackText" hidden>✅ Kod kopyalandı! Şimdi Scriptable uygulamasına yapıştırabilirsin.</p>
+
+      <ol class="setup-steps">
+        <li>App Store'dan ücretsiz <strong>Scriptable</strong> uygulamasını indir.</li>
+        <li>Scriptable'ı aç, sağ üstteki <strong>+</strong> (Artı) tuşuna bas ve kopyaladığın kodu yapıştırıp <strong>Done</strong> de.</li>
+        <li>iPhone Ana Ekranında veya Kilit Ekranında boş bir yere basılı tut → <strong>Düzenle / Özelleştir</strong> → <strong>Araç Takımı Ekle</strong> → <strong>Scriptable</strong>'ı seç.</li>
+        <li>Eklediğin widget'ın üstüne dokunup <strong>Script</strong> kısmından az önce kaydettiğin scripti seç, <strong>When Interacting: Open URL</strong> bırak. Hepsi bu kadar!</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

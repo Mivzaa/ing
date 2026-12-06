@@ -4,9 +4,9 @@
   const STORAGE_KEY = 'ing_smart_app_v2';
 
   const TYPE_LABELS = {
-    word: 'KELİME',
-    sentence: 'CÜMLE',
-    phrase: 'KALIP'
+    word: 'Kelime',
+    sentence: 'Cümle',
+    phrase: 'Kalıp'
   };
 
   const LEVEL_LABELS = {
@@ -360,21 +360,21 @@
       setTimeout(() => el.learningCard.classList.remove('card-enter'), 170);
     }
 
-    el.cardTypeBadge.textContent = TYPE_LABELS[item.type] || 'İÇERİK';
+    el.cardTypeBadge.textContent = TYPE_LABELS[item.type] || 'İçerik';
     const lvlName = LEVEL_LABELS[item.level] || 'Temel';
-    el.cardLevelBadge.textContent = `${lvlName} • Z${item.difficulty}`;
+    el.cardLevelBadge.textContent = lvlName;
     el.cardCategoryBadge.textContent = CATEGORY_LABELS[item.category] || '';
 
     const p = state.progress[item.id];
-    el.cardMemoryBadge.className = 'badge badge-memory';
+    el.cardMemoryBadge.className = 'status-tag';
     if (p && p.needsReview) {
-      el.cardMemoryBadge.textContent = '🔁 Sık Tekrar';
+      el.cardMemoryBadge.textContent = 'Tekrar';
       el.cardMemoryBadge.classList.add('status-review');
     } else if (p && p.box >= 2) {
-      el.cardMemoryBadge.textContent = '✓ Öğrenildi';
+      el.cardMemoryBadge.textContent = 'Öğrenildi';
       el.cardMemoryBadge.classList.add('status-learned');
     } else if (p && p.box === 1) {
-      el.cardMemoryBadge.textContent = 'Tanıdık ✓';
+      el.cardMemoryBadge.textContent = 'Tanıdık';
       el.cardMemoryBadge.classList.add('status-learned');
     } else {
       el.cardMemoryBadge.textContent = 'Yeni';
@@ -385,9 +385,9 @@
 
     el.cardTrText.textContent = item.tr;
     if (item.example && item.example.includes('\n')) {
-      el.exampleLabel.textContent = 'MİNİ DİYALOG';
+      el.exampleLabel.textContent = 'Mini Diyalog';
     } else {
-      el.exampleLabel.textContent = item.type === 'sentence' ? 'DİYALOG / KULLANIM ÖRNEĞİ' : 'ÖRNEK CÜMLE';
+      el.exampleLabel.textContent = item.type === 'sentence' ? 'Kullanım Örneği' : 'Örnek Cümle';
     }
     el.cardExampleEn.textContent = item.example;
     el.cardExampleTr.textContent = item.exampleTr || '';
@@ -432,8 +432,8 @@
       modeLabel = state.skipBasic ? 'Orta + İleri' : 'Tüm Seviyeler';
     }
 
-    const reviewPart = profile.reviewCount > 0 ? ` • ${profile.reviewCount} tekrar` : '';
-    el.smartStatusText.textContent = `${modeLabel} • ${profile.learnedCount} öğrenildi${reviewPart}`;
+    const reviewPart = profile.reviewCount > 0 ? ` · ${profile.reviewCount} tekrar` : '';
+    el.smartStatusText.textContent = `${modeLabel} · ${profile.learnedCount} öğrenildi${reviewPart}`;
   }
 
   // --- KULLANICI AKSİYONLARI: BİLDİM & TEKRAR GÖSTER ---
@@ -454,12 +454,12 @@
 
     const nextProfile = getSmartProfile();
     if (state.levelFilter === 'smart' && nextProfile.unlockedDifficulty > prevProfile.unlockedDifficulty) {
-      showToast(`🎉 Harika! Yeni aşama açıldı: ${nextProfile.tierLabel}`);
+      showToast(`Yeni aşama açıldı: ${nextProfile.tierLabel}`);
     } else if (state.levelFilter === 'basic' && nextProfile.basicSubStage > prevProfile.basicSubStage) {
-      const stageMsg = nextProfile.basicSubStage === 2 ? 'Temel Kısa Cümleler açıldı!' : 'Temel Kalıplar açıldı!';
-      showToast(`🎉 Süper gidiyorsun! ${stageMsg}`);
+      const stageMsg = nextProfile.basicSubStage === 2 ? 'Temel cümleler açıldı' : 'Temel kalıplar açıldı';
+      showToast(stageMsg);
     } else if (wasReview) {
-      showToast('✅ Tekrar listesinden öğrenilenlere geçti!');
+      showToast('Öğrenilenlere eklendi');
     }
 
     showItem(pickSmartNextItem(true));
@@ -478,7 +478,7 @@
     };
     saveState();
 
-    showToast('🔁 Not alındı, daha sık karşına çıkacak');
+    showToast('Tekrar listesine eklendi');
     showItem(pickSmartNextItem(true));
   }
 
@@ -557,7 +557,7 @@
 
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
-    el.metaThemeColor.setAttribute('content', state.theme === 'dark' ? '#0b1120' : '#f1f5f9');
+    el.metaThemeColor.setAttribute('content', state.theme === 'dark' ? '#111214' : '#f5f4f0');
   }
 
   function syncFilterButtons() {
@@ -571,7 +571,7 @@
       btn.classList.toggle('active', btn.dataset.value === state.categoryFilter);
     });
     el.btnSkipBasic.classList.toggle('active', !!state.skipBasic);
-    el.btnSkipBasic.textContent = state.skipBasic ? "✓ Temel atlandı" : "⏭️ Temel'i atla";
+    el.btnSkipBasic.textContent = state.skipBasic ? 'Temel atlandı' : "Temel'i atla";
     el.chkQuizMode.checked = !!state.quizMode;
 
     // Ana ekrandaki tek satırlık özet çubuğunu güncelle
@@ -579,7 +579,7 @@
       basic: 'Temel',
       intermediate: 'Orta',
       advanced: 'İleri',
-      smart: state.skipBasic ? '🧠 Akıllı (Orta+)' : '🧠 Akıllı',
+      smart: state.skipBasic ? 'Akıllı (Orta+)' : 'Akıllı',
       all: state.skipBasic ? 'Orta + İleri' : 'Tüm Seviyeler'
     };
     const catSummaryMap = {
@@ -595,7 +595,7 @@
       phrase: 'Sadece Kalıp'
     };
     if (el.activeFilterSummary) {
-      el.activeFilterSummary.textContent = `🎯 ${lvlSummaryMap[state.levelFilter] || 'Temel'} • ${catSummaryMap[state.categoryFilter] || 'Tüm Konular'} • ${typeSummaryMap[state.typeFilter] || 'Tüm Türler'}`;
+      el.activeFilterSummary.textContent = `${lvlSummaryMap[state.levelFilter] || 'Temel'} · ${catSummaryMap[state.categoryFilter] || 'Tüm Konular'} · ${typeSummaryMap[state.typeFilter] || 'Tüm Türler'}`;
     }
   }
 
@@ -738,11 +738,11 @@
       state.skipBasic = !state.skipBasic;
       if (state.skipBasic && state.levelFilter === 'basic') {
         state.levelFilter = 'smart';
-        showToast("⏭️ Temel seviye atlandı — Orta seviyeden akıllı mod açıldı");
+        showToast("Temel atlandı, Orta seviyeden devam ediliyor");
       } else if (state.skipBasic) {
-        showToast("⏭️ Temel seviye kartları gizlendi");
+        showToast("Temel kartlar gizlendi");
       } else {
-        showToast("✓ Temel seviye tekrar dahil edildi");
+        showToast("Temel seviye tekrar eklendi");
       }
       saveState();
       syncFilterButtons();
@@ -790,7 +790,7 @@
         saveState();
         syncTimerModalUI();
         setupRotationTimer();
-        showToast('⏱️ Değişim ayarı güncellendi');
+        showToast('Değişim ayarı güncellendi');
       });
     });
 
@@ -802,7 +802,7 @@
         saveState();
         syncTimerModalUI();
         setupRotationTimer();
-        showToast(`⏲️ Her ${state.intervalMinutes} dakikada bir yenilenecek`);
+        showToast(`Her ${state.intervalMinutes} dakikada bir yenilenecek`);
       });
     });
 
@@ -815,7 +815,7 @@
       syncTimerModalUI();
       setupRotationTimer();
       el.modalTimer.hidden = true;
-      showToast(`⏲️ Her ${val} dakikada bir yenilenecek`);
+      showToast(`Her ${val} dakikada bir yenilenecek`);
     });
 
     document.getElementById('btnResetProgress').addEventListener('click', () => {
@@ -835,7 +835,7 @@
       try {
         await navigator.clipboard.writeText(code);
         el.copyFeedbackText.hidden = false;
-        showToast('📋 Widget kodu kopyalandı!');
+        showToast('Widget kodu kopyalandı');
       } catch {
         const ta = document.createElement('textarea');
         ta.value = code;
@@ -844,7 +844,7 @@
         document.execCommand('copy');
         ta.remove();
         el.copyFeedbackText.hidden = false;
-        showToast('📋 Widget kodu kopyalandı!');
+        showToast('Widget kodu kopyalandı');
       }
     });
 
